@@ -1,0 +1,89 @@
+{
+  "$schema": "https://schema.roastbook.coffee/coffee-drinks/coffee-drinks.schema.v0.5.2.json",
+  "meta": {
+    "licence": "CDLA-Permissive-2.0"
+  },
+  "coffee_drinks": [
+    {
+      "id": "cappuccino",
+      "name": "Cappuccino",
+      "description": "Espresso with steamed milk and a thick cap of milk foam, roughly a third of each by volume. The foam makes it feel lighter and airier than a latte of the same size.",
+      "temperature": "hot",
+      "vessel": "cup",
+      "layers": [
+        {
+          "ingredient": "espresso",
+          "ml": 36
+        },
+        {
+          "ingredient": "steamed_milk",
+          "ml": 60
+        },
+        {
+          "ingredient": "milk_foam",
+          "ml": 60
+        }
+      ],
+      "brew_methods": [
+        "espresso"
+      ],
+      "origin_country_code": "IT",
+      "checked_at": "2026-12-23T09:00:00Z"
+    },
+    {
+      "id": "latte-macchiato",
+      "name": "Latte macchiato",
+      "description": "Steamed milk in a tall glass, marked by an espresso poured in on top. Because the hot coffee is lighter than the milk and heavier than the foam, it settles between them and the drink shows three layers.",
+      "temperature": "hot",
+      "vessel": "tall_glass",
+      "layers": [
+        {
+          "ingredient": "steamed_milk",
+          "ml": 180
+        },
+        {
+          "ingredient": "espresso",
+          "ml": 36
+        },
+        {
+          "ingredient": "milk_foam",
+          "ml": 60
+        }
+      ],
+      "brew_methods": [
+        "espresso"
+      ],
+      "origin_country_code": "IT",
+      "checked_at": "2026-12-23T09:00:00Z"
+    },
+    {
+      "id": "vietnamese-iced-coffee",
+      "name": "Vietnamese iced coffee",
+      "aliases": [
+        "Cà phê sữa đá"
+      ],
+      "description": "Dark, strong coffee dripped through a phin filter onto sweetened condensed milk, stirred and poured over ice. Sweet, rich and very strong.",
+      "temperature": "iced",
+      "vessel": "glass",
+      "layers": [
+        {
+          "ingredient": "condensed_milk",
+          "ml": 30
+        },
+        {
+          "ingredient": "coffee",
+          "ml": 60
+        },
+        {
+          "ingredient": "ice",
+          "ml": 100
+        }
+      ],
+      "brew_methods": [
+        "phin"
+      ],
+      "origin_country_code": "VN",
+      "checked_at": "2026-12-23T09:00:00Z"
+    }
+  ]
+}

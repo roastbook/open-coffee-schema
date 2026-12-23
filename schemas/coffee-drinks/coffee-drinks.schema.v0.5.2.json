@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.roastbook.coffee/coffee-drinks/coffee-drinks.schema.v0.5.2.json",
+  "title": "Open Coffee drinks",
+  "description": "Coffee drinks as cafés serve them, such as cappuccino, flat white or espresso tonic, with what goes into the cup from the bottom to the top. Part of Roastbook Open Coffee.",
+  "type": "object",
+  "required": [
+    "$schema",
+    "meta",
+    "coffee_drinks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "pattern": "^https://schema\\.roastbook\\.coffee/coffee-drinks/coffee-drinks\\.schema\\.v[0-9]+\\.[0-9]+\\.[0-9]+\\.json$",
+      "description": "Canonical URL of the schema version this file follows."
+    },
+    "meta": {
+      "type": "object",
+      "$ref": "https://schema.roastbook.coffee/common/common.schema.v0.4.0.json#/$defs/dataset_meta",
+      "unevaluatedProperties": false
+    },
+    "coffee_drinks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/coffee_drink"
+      }
+    }
+  },
+  "$defs": {
+    "coffee_drink": {
+      "title": "Coffee drink",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "temperature",
+        "vessel",
+        "layers",
+        "checked_at"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "https://schema.roastbook.coffee/common/common.schema.v0.4.0.json#/$defs/id",
+          "description": "Stable readable id, for example cappuccino or flat-white. Never reused.",
+          "examples": [
+            "cappuccino"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Common English name, for example Flat white."
+        },
+        "aliases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Other names in any language, for example Caffè latte or Cà phê sữa đá."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 600,
+          "description": "Short neutral explanation of how the drink is made and how it differs from its neighbours, in our own words."
+        },
+        "temperature": {
+          "enum": [
+            "hot",
+            "iced"
+          ],
+          "description": "How the drink is served. hot: made with hot coffee and, where used, hot milk; iced: served over ice."
+        },
+        "vessel": {
+          "enum": [
+            "demitasse",
+            "cup",
+            "mug",
+            "bowl",
+            "glass",
+            "tall_glass"
+          ],
+          "description": "What it is usually served in. demitasse: a small espresso cup up to about 90 ml; cup: a cup with a saucer, about 150 to 250 ml; mug: a large cup without a saucer; bowl: a wide bowl held in both hands; glass: a short tumbler; tall_glass: a highball or latte glass."
+        },
+        "layers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/layer"
+          },
+          "description": "What goes into the cup, from the bottom to the top as the drink is usually built and served. Ingredients poured one into another mix; the order shows where each one sits or goes in."
+        },
+        "brew_methods": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "https://schema.roastbook.coffee/common/common.schema.v0.4.0.json#/$defs/id"
+          },
+          "description": "Ids of brew methods from the brew-methods dataset that make the coffee, for example espresso or cold-brew. Absent when any brewed coffee works."
+        },
+        "origin_country_code": {
+          "$ref": "https://schema.roastbook.coffee/common/common.schema.v0.4.0.json#/$defs/country_code",
+          "description": "Country the drink is generally agreed to come from. Absent when its origin is disputed or unknown."
+        },
+        "checked_at": {
+          "$ref": "https://schema.roastbook.coffee/common/common.schema.v0.4.0.json#/$defs/datetime"
+        }
+      }
+    },
+    "layer": {
+      "title": "Layer",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ingredient",
+        "ml"
+      ],
+      "properties": {
+        "ingredient": {
+          "enum": [
+            "espresso",
+            "coffee",
+            "cold_brew",
+            "water",
+            "tonic_water",
+            "steamed_milk",
+            "milk_foam",
+            "hot_milk",
+            "cold_milk",
+            "condensed_milk",
+            "chocolate",
+            "whipped_cream",
+            "ice_cream",
+            "ice"
+          ],
+          "description": "What the layer is. espresso: an espresso shot, ristretto or lungo; coffee: brewed filter or immersion coffee; cold_brew: coffee steeped in cold water; water: hot or cold water; tonic_water: carbonated tonic; steamed_milk: milk heated and textured with a steam wand; milk_foam: the airy foam on top of steamed milk; hot_milk: milk heated without texturing; cold_milk: milk straight from the fridge; condensed_milk: sweetened condensed milk; chocolate: chocolate sauce or melted chocolate; whipped_cream: sweetened whipped cream; ice_cream: a scoop of ice cream, usually vanilla; ice: ice cubes."
+        },
+        "ml": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "description": "Typical amount in millilitres, for ice and ice cream the space it takes up. Cafés and regions vary; this is a common middle, not a rule."
+        }
+      }
+    }
+  }
+}
