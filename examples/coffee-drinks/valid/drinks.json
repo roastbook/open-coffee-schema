@@ -1,5 +1,5 @@
 {
-  "$schema": "https://schema.roastbook.coffee/coffee-drinks/coffee-drinks.schema.v0.5.2.json",
+  "$schema": "https://schema.roastbook.coffee/coffee-drinks/coffee-drinks.schema.v0.6.0.json",
   "meta": {
     "licence": "CDLA-Permissive-2.0"
   },
@@ -9,11 +9,11 @@
       "name": "Cappuccino",
       "description": "Espresso with steamed milk and a thick cap of milk foam, roughly a third of each by volume. The foam makes it feel lighter and airier than a latte of the same size.",
       "temperature": "hot",
-      "vessel": "cup",
+      "drinkware": "cappuccino-cup",
       "layers": [
         {
           "ingredient": "espresso",
-          "ml": 36
+          "ml": 25
         },
         {
           "ingredient": "steamed_milk",
@@ -21,68 +21,88 @@
         },
         {
           "ingredient": "milk_foam",
-          "ml": 60
+          "ml": 65
         }
       ],
       "brew_methods": [
         "espresso"
       ],
       "origin_country_code": "IT",
+      "xref": {
+        "wikidata": "Q159774"
+      },
       "checked_at": "2026-12-23T09:00:00Z"
     },
     {
-      "id": "latte-macchiato",
-      "name": "Latte macchiato",
-      "description": "Steamed milk in a tall glass, marked by an espresso poured in on top. Because the hot coffee is lighter than the milk and heavier than the foam, it settles between them and the drink shows three layers.",
-      "temperature": "hot",
-      "vessel": "tall_glass",
-      "layers": [
-        {
-          "ingredient": "steamed_milk",
-          "ml": 180
-        },
-        {
-          "ingredient": "espresso",
-          "ml": 36
-        },
-        {
-          "ingredient": "milk_foam",
-          "ml": 60
-        }
-      ],
-      "brew_methods": [
-        "espresso"
-      ],
-      "origin_country_code": "IT",
-      "checked_at": "2026-12-23T09:00:00Z"
-    },
-    {
-      "id": "vietnamese-iced-coffee",
-      "name": "Vietnamese iced coffee",
+      "id": "irish-coffee",
+      "name": "Irish coffee",
       "aliases": [
-        "Cà phê sữa đá"
+        "Caife Gaelach",
+        "Gaelic coffee"
       ],
-      "description": "Dark, strong coffee dripped through a phin filter onto sweetened condensed milk, stirred and poured over ice. Sweet, rich and very strong.",
-      "temperature": "iced",
-      "vessel": "glass",
+      "description": "Hot coffee sweetened with sugar and laced with Irish whiskey, with lightly whipped cream floated on top so you drink the coffee through it. Created at Foynes airbase around 1943.",
+      "temperature": "hot",
+      "drinkware": "irish-coffee-glass",
       "layers": [
         {
-          "ingredient": "condensed_milk",
-          "ml": 30
+          "ingredient": "sugar",
+          "name": "Brown sugar",
+          "ml": 5
+        },
+        {
+          "ingredient": "spirit",
+          "name": "Irish whiskey",
+          "ml": 50
         },
         {
           "ingredient": "coffee",
-          "ml": 60
+          "ml": 120
         },
         {
-          "ingredient": "ice",
-          "ml": 100
+          "ingredient": "cream",
+          "name": "Lightly whipped cream",
+          "ml": 40
         }
       ],
       "brew_methods": [
-        "phin"
+        "batch-brew"
       ],
-      "origin_country_code": "VN",
+      "origin_country_code": "IE",
+      "xref": {
+        "wikidata": "Q622954"
+      },
+      "checked_at": "2026-12-23T09:00:00Z"
+    },
+    {
+      "id": "indian-filter-coffee",
+      "name": "Filter kaapi",
+      "aliases": [
+        "Indian filter coffee",
+        "South Indian filter coffee",
+        "Madras filter coffee"
+      ],
+      "description": "South Indian coffee: a thick coffee-chicory decoction dripped through a stacked steel filter, mixed with hot milk and sugar, then poured between tumbler and davara to cool it and raise a froth.",
+      "temperature": "hot",
+      "drinkware": "davara-tumbler",
+      "layers": [
+        {
+          "ingredient": "coffee",
+          "ml": 40,
+          "name": "Coffee-chicory decoction"
+        },
+        {
+          "ingredient": "hot_milk",
+          "ml": 100
+        },
+        {
+          "ingredient": "milk_foam",
+          "ml": 10
+        }
+      ],
+      "origin_country_code": "IN",
+      "xref": {
+        "wikidata": "Q6022264"
+      },
       "checked_at": "2026-12-23T09:00:00Z"
     }
   ]

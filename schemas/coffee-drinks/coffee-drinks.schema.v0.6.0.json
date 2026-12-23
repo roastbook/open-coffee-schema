@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.roastbook.coffee/coffee-drinks/coffee-drinks.schema.v0.6.0.json",
+  "title": "Open Coffee drinks",
+  "description": "Coffee drinks as cafés serve them, such as cappuccino, Wiener Melange or café de olla, with what goes into the cup from the bottom to the top and the cup or glass they come in. Part of Roastbook Open Coffee.",
+  "type": "object",
+  "required": [
+    "$schema",
+    "meta",
+    "coffee_drinks"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "pattern": "^https://schema\\.roastbook\\.coffee/coffee-drinks/coffee-drinks\\.schema\\.v[0-9]+\\.[0-9]+\\.[0-9]+\\.json$",
+      "description": "Canonical URL of the schema version this file follows."
+    },
+    "meta": {
+      "type": "object",
+      "$ref": "https://schema.roastbook.coffee/common/common.schema.v0.4.0.json#/$defs/dataset_meta",
+      "unevaluatedProperties": false
+    },
+    "coffee_drinks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/coffee_drink"
+      }
+    }
+  },
+  "$defs": {
+    "coffee_drink": {
+      "title": "Coffee drink",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "temperature",
+        "drinkware",
+        "layers",
+        "checked_at"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "https://schema.roastbook.coffee/common/common.schema.v0.4.0.json#/$defs/id",
+          "description": "Stable readable id, for example cappuccino or flat-white. Never reused.",
+          "examples": [
+            "cappuccino"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Common English name, for example Flat white."
+        },
+        "aliases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Other names in any language, for example Caffè latte or Cà phê sữa đá."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 600,
+          "description": "Short neutral explanation of how the drink is made and how it differs from its neighbours, in our own words. Regional drinks say where they are drunk."
+        },
+        "temperature": {
+          "enum": [
+            "hot",
+            "cold",
+            "iced"
+          ],
+          "description": "How the drink is served. hot: made with hot coffee and, where used, hot milk; cold: chilled or shaken with ice and served without it; iced: served over ice."
+        },
+        "drinkware": {
+          "$ref": "https://schema.roastbook.coffee/common/common.schema.v0.4.0.json#/$defs/id",
+          "description": "Id of the cup or glass from the drinkware dataset it is usually served in, for example espresso-cup or gibraltar-glass."
+        },
+        "layers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/layer"
+          },
+          "description": "What goes into the cup, from the bottom to the top as the drink is usually built and served. Ingredients poured one into another mix; the order shows where each one sits or goes in."
+        },
+        "brew_methods": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "https://schema.roastbook.coffee/common/common.schema.v0.4.0.json#/$defs/id"
+          },
+          "description": "Ids of brew methods from the brew-methods dataset that make the coffee, for example espresso or cold-brew. Absent when any brewed coffee works."
+        },
+        "origin_country_code": {
+          "$ref": "https://schema.roastbook.coffee/common/common.schema.v0.4.0.json#/$defs/country_code",
+          "description": "Country the drink is generally agreed to come from. Absent when its origin is disputed or unknown."
+        },
+        "xref": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "wikidata": {
+              "type": "string",
+              "pattern": "^Q[1-9][0-9]*$",
+              "description": "Wikidata item id of the drink, for example Q180289 for espresso."
+            }
+          },
+          "description": "Identifiers of the record in other datasets."
+        },
+        "checked_at": {
+          "$ref": "https://schema.roastbook.coffee/common/common.schema.v0.4.0.json#/$defs/datetime"
+        }
+      }
+    },
+    "layer": {
+      "title": "Layer",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ingredient",
+        "ml"
+      ],
+      "properties": {
+        "ingredient": {
+          "enum": [
+            "espresso",
+            "coffee",
+            "cold_brew",
+            "coffee_foam",
+            "water",
+            "tonic_water",
+            "steamed_milk",
+            "milk_foam",
+            "hot_milk",
+            "cold_milk",
+            "cold_foam",
+            "condensed_milk",
+            "evaporated_milk",
+            "cream",
+            "whipped_cream",
+            "egg_foam",
+            "coconut",
+            "chocolate",
+            "sugar",
+            "syrup",
+            "spirit",
+            "tea",
+            "ice_cream",
+            "ice"
+          ],
+          "description": "What the layer is. espresso: an espresso shot, ristretto or lungo; coffee: brewed coffee of any kind, including filter, moka, Turkish, phin and instant; cold_brew: coffee steeped in cold water; coffee_foam: coffee whipped or shaken into foam, as in a frappé, dalgona or Cuban espumita; water: hot or cold water; tonic_water: carbonated tonic; steamed_milk: milk heated and textured with a steam wand; milk_foam: the airy foam on top of steamed milk; hot_milk: milk heated without texturing; cold_milk: milk straight from the fridge; cold_foam: milk or cream frothed cold; condensed_milk: sweetened condensed milk; evaporated_milk: unsweetened evaporated milk; cream: pouring cream; whipped_cream: whipped cream; egg_foam: egg yolk whipped with sugar or condensed milk; coconut: coconut milk or cream; chocolate: chocolate sauce or melted chocolate; sugar: sugar in the cup; syrup: a sweet syrup; spirit: a spirit or liqueur; tea: brewed tea; ice_cream: a scoop of ice cream, usually vanilla; ice: ice cubes. Use the layer's name for the specific kind."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "The specific thing, when the ingredient is a group, for example rum, Licor 43, almond syrup or instant coffee.",
+          "examples": [
+            "rum"
+          ]
+        },
+        "ml": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "description": "Typical amount in millilitres, for ice and ice cream the space it takes up. Cafés and regions vary; this is a common middle, not a rule."
+        }
+      }
+    }
+  }
+}

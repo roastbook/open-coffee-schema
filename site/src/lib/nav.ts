@@ -7,6 +7,7 @@ export const FAMILY_TITLES: Record<string, string> = {
   "pour-patterns": "Pour patterns",
   "distribution-methods": "Distribution methods",
   "coffee-drinks": "Coffee drinks",
+  drinkware: "Drinkware",
   equipment: "Equipment",
   common: "Common definitions",
 };

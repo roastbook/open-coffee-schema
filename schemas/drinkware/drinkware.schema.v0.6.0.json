@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.roastbook.coffee/drinkware/drinkware.schema.v0.6.0.json",
+  "title": "Open Coffee drinkware",
+  "description": "Cups and glasses coffee drinks are served in, such as an espresso cup, a Gibraltar glass or a Turkish fincan, with their size and shape so they can be recognised and drawn. Part of Roastbook Open Coffee.",
+  "type": "object",
+  "required": [
+    "$schema",
+    "meta",
+    "drinkware"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "pattern": "^https://schema\\.roastbook\\.coffee/drinkware/drinkware\\.schema\\.v[0-9]+\\.[0-9]+\\.[0-9]+\\.json$",
+      "description": "Canonical URL of the schema version this file follows."
+    },
+    "meta": {
+      "type": "object",
+      "$ref": "https://schema.roastbook.coffee/common/common.schema.v0.4.0.json#/$defs/dataset_meta",
+      "unevaluatedProperties": false
+    },
+    "drinkware": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/drinkware_item"
+      }
+    }
+  },
+  "$defs": {
+    "drinkware_item": {
+      "title": "Drinkware",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "material",
+        "capacity_ml",
+        "dimensions",
+        "profile",
+        "handle",
+        "saucer",
+        "foot",
+        "checked_at"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "https://schema.roastbook.coffee/common/common.schema.v0.4.0.json#/$defs/id",
+          "description": "Stable readable id, for example espresso-cup or gibraltar-glass. Never reused.",
+          "examples": [
+            "espresso-cup"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Common English name, for example Espresso cup."
+        },
+        "aliases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Other names in any language, for example Tazzina or Fincan."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 600,
+          "description": "Short neutral explanation of what the vessel looks like and why drinks are served in it, in our own words."
+        },
+        "material": {
+          "enum": [
+            "porcelain",
+            "ceramic",
+            "earthenware",
+            "glass",
+            "metal",
+            "paper",
+            "plastic"
+          ],
+          "description": "What it is usually made of. porcelain: thin or thick white porcelain; ceramic: stoneware and other glazed ceramics; earthenware: unglazed or simply glazed clay; glass: clear glass; metal: stainless steel, brass or copper; paper: a paper cup; plastic: a plastic or foam cup."
+        },
+        "capacity_ml": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000,
+          "description": "Volume when filled to the brim, in millilitres. A typical size; makers vary.",
+          "examples": [
+            80
+          ]
+        },
+        "dimensions": {
+          "$ref": "#/$defs/dimensions"
+        },
+        "profile": {
+          "enum": [
+            "straight",
+            "rounded",
+            "tulip"
+          ],
+          "description": "Shape of the side walls. straight: straight sides, cylindrical or widening evenly towards the rim; rounded: a curved belly that is widest at the rim; tulip: a curved belly that is wider than the rim."
+        },
+        "handle": {
+          "type": "boolean",
+          "description": "Whether it has a handle."
+        },
+        "saucer": {
+          "type": "boolean",
+          "description": "Whether it is usually served on a saucer, tray or holder."
+        },
+        "foot": {
+          "enum": [
+            "none",
+            "foot",
+            "stem"
+          ],
+          "description": "What it stands on. none: a flat base; foot: a short raised foot ring; stem: a stem, as on an Irish coffee glass."
+        },
+        "origin_country_code": {
+          "$ref": "https://schema.roastbook.coffee/common/common.schema.v0.4.0.json#/$defs/country_code",
+          "description": "Country the vessel is typical of. Absent for vessels used everywhere."
+        },
+        "xref": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "wikidata": {
+              "type": "string",
+              "pattern": "^Q[1-9][0-9]*$",
+              "description": "Wikidata item id of the vessel type."
+            }
+          },
+          "description": "Identifiers of the record in other datasets."
+        },
+        "checked_at": {
+          "$ref": "https://schema.roastbook.coffee/common/common.schema.v0.4.0.json#/$defs/datetime"
+        }
+      }
+    },
+    "dimensions": {
+      "title": "Dimensions",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rim_diameter_mm",
+        "base_diameter_mm",
+        "height_mm"
+      ],
+      "description": "Outside measurements in millimetres, typical for the type. Together with profile and capacity_ml they are enough to draw the vessel.",
+      "properties": {
+        "rim_diameter_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 500,
+          "description": "Outside diameter at the rim.",
+          "examples": [
+            70
+          ]
+        },
+        "base_diameter_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 500,
+          "description": "Outside diameter where the vessel stands, or where the bowl meets the stem.",
+          "examples": [
+            45
+          ]
+        },
+        "height_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 500,
+          "description": "Total height, including any foot or stem.",
+          "examples": [
+            60
+          ]
+        },
+        "belly_diameter_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 500,
+          "description": "Widest outside diameter, for tulip and rounded shapes whose widest point is not the rim.",
+          "examples": [
+            80
+          ]
+        },
+        "stem_height_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 500,
+          "description": "Height of the stem and foot below the bowl. Give it when foot is stem.",
+          "examples": [
+            50
+          ]
+        }
+      }
+    }
+  }
+}

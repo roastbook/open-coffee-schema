@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.roastbook.coffee/drinkware/drinkware.schema.v0.6.0.json",
+  "meta": {
+    "licence": "CDLA-Permissive-2.0"
+  },
+  "drinkware": [
+    {
+      "id": "espresso-cup",
+      "name": "Espresso cup",
+      "aliases": [
+        "Demitasse",
+        "Tazzina",
+        "Mokkatasse",
+        "Chávena de café"
+      ],
+      "description": "Small, thick-walled porcelain cup with a handle and saucer that keeps a short coffee hot.",
+      "material": "porcelain",
+      "capacity_ml": 70,
+      "dimensions": {
+        "rim_diameter_mm": 62,
+        "base_diameter_mm": 38
+      },
+      "profile": "rounded",
+      "handle": true,
+      "saucer": true,
+      "foot": "none",
+      "xref": {
+        "wikidata": "Q1040088"
+      },
+      "checked_at": "2026-12-23T09:00:00Z"
+    }
+  ]
+}

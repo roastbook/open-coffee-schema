@@ -1,5 +1,5 @@
 {
-  "$schema": "https://schema.roastbook.coffee/coffee-drinks/coffee-drinks.schema.v0.5.2.json",
+  "$schema": "https://schema.roastbook.coffee/coffee-drinks/coffee-drinks.schema.v0.6.0.json",
   "meta": {
     "licence": "CDLA-Permissive-2.0"
   },
@@ -9,11 +9,11 @@
       "name": "Cappuccino",
       "description": "Espresso with steamed milk and a thick cap of milk foam, roughly a third of each by volume. The foam makes it feel lighter and airier than a latte of the same size.",
       "temperature": "hot",
-      "vessel": "cup",
+      "drinkware": "cappuccino-cup",
       "layers": [
         {
           "ingredient": "espresso",
-          "ml": 36
+          "ml": 25
         },
         {
           "ingredient": "oat_milk",
@@ -21,13 +21,16 @@
         },
         {
           "ingredient": "milk_foam",
-          "ml": 60
+          "ml": 65
         }
       ],
       "brew_methods": [
         "espresso"
       ],
       "origin_country_code": "IT",
+      "xref": {
+        "wikidata": "Q159774"
+      },
       "checked_at": "2026-12-23T09:00:00Z"
     }
   ]

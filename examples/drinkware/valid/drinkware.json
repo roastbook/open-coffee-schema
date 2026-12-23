@@ -1,0 +1,83 @@
+{
+  "$schema": "https://schema.roastbook.coffee/drinkware/drinkware.schema.v0.6.0.json",
+  "meta": {
+    "licence": "CDLA-Permissive-2.0"
+  },
+  "drinkware": [
+    {
+      "id": "espresso-cup",
+      "name": "Espresso cup",
+      "aliases": [
+        "Demitasse",
+        "Tazzina",
+        "Mokkatasse",
+        "Chávena de café"
+      ],
+      "description": "Small, thick-walled porcelain cup with a handle and saucer that keeps a short coffee hot.",
+      "material": "porcelain",
+      "capacity_ml": 70,
+      "dimensions": {
+        "rim_diameter_mm": 62,
+        "base_diameter_mm": 38,
+        "height_mm": 55
+      },
+      "profile": "rounded",
+      "handle": true,
+      "saucer": true,
+      "foot": "none",
+      "xref": {
+        "wikidata": "Q1040088"
+      },
+      "checked_at": "2026-12-23T09:00:00Z"
+    },
+    {
+      "id": "davara-tumbler",
+      "name": "Davara and tumbler",
+      "aliases": [
+        "Dabarah set",
+        "Dabara tumbler",
+        "Filter coffee tumbler"
+      ],
+      "description": "A stainless-steel or brass tumbler set inside a wide, low bowl (davara); coffee is poured between the two to cool and froth it.",
+      "material": "metal",
+      "capacity_ml": 150,
+      "dimensions": {
+        "rim_diameter_mm": 70,
+        "base_diameter_mm": 55,
+        "height_mm": 75
+      },
+      "profile": "straight",
+      "handle": false,
+      "saucer": true,
+      "foot": "none",
+      "origin_country_code": "IN",
+      "checked_at": "2026-12-23T09:00:00Z"
+    },
+    {
+      "id": "irish-coffee-glass",
+      "name": "Irish coffee glass",
+      "aliases": [
+        "Irish coffee mug",
+        "Toddy glass"
+      ],
+      "description": "Heat-proof stemmed glass mug with a handle that shows the dark coffee under its layer of cream.",
+      "material": "glass",
+      "capacity_ml": 251,
+      "dimensions": {
+        "rim_diameter_mm": 79,
+        "base_diameter_mm": 50,
+        "height_mm": 149,
+        "belly_diameter_mm": 82,
+        "stem_height_mm": 45
+      },
+      "profile": "tulip",
+      "handle": true,
+      "saucer": false,
+      "foot": "stem",
+      "xref": {
+        "wikidata": "Q26877108"
+      },
+      "checked_at": "2026-12-23T09:00:00Z"
+    }
+  ]
+}
